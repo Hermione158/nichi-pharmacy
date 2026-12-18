@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pharmacy Inventory Pro — Verified dispensing. Live inventory.</title>
+  <meta name="description" content="Pharmacy Inventory Pro pairs verified dispensing with live stock visibility, pharmacist review, and same-day delivery so care never waits.">
+  <meta name="theme-color" content="#052e26">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23059669'/%3E%3Cpath d='M32 16v32M16 32h32' stroke='%23fff' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.pexels.com">
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/styles.css">
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js",
+      "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/index.js",
+      "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/ScrollTrigger.js",
+      "gsap/ScrollSmoother": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/ScrollSmoother.js",
+      "gsap/SplitText": "https://cdn.jsdelivr.net/npm/gsap@3.15.1/SplitText.js",
+      "motion": "https://cdn.jsdelivr.net/npm/motion@12.0.0/+esm"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="scroll-progress" id="scroll-progress" role="progressbar" aria-label="Page scroll progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <span class="scroll-progress__bar" id="scroll-progress-bar"></span>
+  </div>
+
+  <!-- Fixed glass navbar (outside ScrollSmoother wrapper) -->
+  <header class="site-header theme-dark" id="site-header">
+    <div class="navbar">
+      <a class="brand" href="#home" aria-label="Pharmacy Inventory Pro — home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Pharmacy Inventory <span class="brand-pro">Pro</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#catalog">Catalog</a>
+        <a href="#services">Services</a>
+        <a href="#care-story">Care Story</a>
+        <a href="#quality">Quality</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="cart-button" id="cart-open" type="button" aria-label="Open bag, 0 items">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l1.9 10.2a1.8 1.8 0 0 0 1.8 1.5h8.6a1.8 1.8 0 0 0 1.8-1.4L21 8H6.2"/><circle cx="9.5" cy="20" r="1.2"/><circle cx="17.5" cy="20" r="1.2"/></svg>
+          <span class="cart-count" id="cart-count" aria-hidden="true">0</span>
+        </button>
+        <button class="btn btn--bright btn--sm nav-cta" type="button" data-open-rx>
+          Order Prescription
+          <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+        <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span class="nav-toggle__bars" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation" aria-hidden="true">
+      <a href="#catalog">Catalog</a>
+      <a href="#services">Services</a>
+      <a href="#care-story">Care Story</a>
+      <a href="#quality">Quality</a>
+      <a href="#contact">Contact</a>
+      <button class="btn btn--bright" type="button" data-open-rx>
+        Order Prescription
+        <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <div id="smooth-wrapper">
+    <div id="smooth-content">
+      <main id="main" tabindex="-1">
+
+        <!-- ============================= HERO ============================= -->
+        <section class="hero theme-dark" id="home" aria-labelledby="hero-title">
+          <div class="hero__ambient" aria-hidden="true"></div>
+          <div class="container hero__grid">
+            <div class="hero__copy">
+              <p class="eyebrow eyebrow--glass hero-badge" data-hero-item>
+                <span class="pulse-dot" aria-hidden="true"></span>
+                Verified dispensing · Live inventory
+              </p>
+
+              <h1 class="hero-title" id="hero-title">
+                <span class="hero-title__row">Every dose verified.</span>
+                <span class="hero-title__row hero-title__row--accent">Every shelf in sync.</span>
+              </h1>
+
+              <p class="hero-lead" data-hero-item>
+                Pharmacy Inventory Pro pairs verified dispensing with live stock visibility—so your prescriptions are reviewed faster, reserved accurately, and delivered to your door.
+              </p>
+
+              <div class="hero-actions" data-hero-item>
+                <a class="btn btn--bright" href="#catalog">
+                  Browse Medications
+                  <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </a>
+                <button class="btn btn--glass" type="button" data-open-rx>
+                  Upload Prescription
+                  <svg class="icon icon--arrow icon--up" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+              </div>
+
+              <div class="hero-trust" data-hero-item>
+                <img
+                  class="hero-trust__thumb"
+                  src="https://images.unsplash.com/photo-1657551856874-d492ef8ecba0?auto=format&fit=crop&w=200&h=200&q=80"
+                  alt="Pharmacist in a white coat checking stock on well-stocked pharmacy shelves"
+                  width="64" height="64" decoding="async"
+                >
+                <div class="hero-trust__copy">
+                  <span class="hero-trust__title">Pharmacist-reviewed care</span>
+                  <span class="hero-trust__meta"><span class="stars" aria-hidden="true">★★★★★</span> 4.9 · 12,480+ SKUs verified live</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero__visual" data-hero-item>
+              <div class="hero-visual__glow" aria-hidden="true"></div>
+              <div class="hero-visual__ring" aria-hidden="true"></div>
+              <div class="hero-visual__stage">
+                <div class="hero-scene" id="hero-scene" aria-hidden="true"></div>
+
+                <div class="hero-fallback" id="hero-fallback" data-scene-fallback hidden>
+                  <img
+                    src="https://images.pexels.com/photos/51929/medications-cure-tablets-pharmacy-51929.jpeg?auto=compress&cs=tinysrgb&w=1000"
+                    alt="Close-up of sealed blister packs of pink tablets on a pharmacy counter"
+                    width="1200" height="800" decoding="async"
+                  >
+                  <p><strong>Live inventory, in focus.</strong><span>Clinical-grade stock visibility for every shelf.</span></p>
+                </div>
+
+                <div class="float-badge float-badge--stock" aria-hidden="true">
+                  <span class="float-badge__icon">
+                    <svg class="icon icon--check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg>
+                  </span>
+                  <span class="float-badge__text"><strong>Stock synced</strong><span>12,480+ SKUs live</span></span>
+                </div>
+
+                <div class="float-badge float-badge--review" aria-hidden="true">
+                  <span class="float-badge__avatar">MC</span>
+                  <span class="float-badge__text"><strong>Rx reviewed</strong><span>Maya Chen, PharmD</span></span>
+                </div>
+
+                <div class="float-badge float-badge--ready" aria-hidden="true">
+                  <span class="float-badge__num">12</span>
+                  <span class="float-badge__text"><strong>min average</strong><span>Ready for pickup</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="container hero__foot" aria-hidden="true">
+            <span class="hero__scroll-cue"><span class="hero__scroll-line"></span>Scroll to explore</span>
+            <span>Same-day delivery <span class="hero__dot">·</span> Licensed pharmacists <span class="hero__dot">·</span> Secure handling</span>
+          </div>
+        </section>
+
+        <!-- ============================= CARE STORY ============================= -->
+        <section class="story" id="care-story" aria-labelledby="story-title">
+          <div class="story-scroll">
+            <div class="story-pin">
+              <div class="container story-pin__inner">
+                <div class="story-head" data-reveal-group="story-head">
+                  <div class="story-head__main">
+                    <p class="eyebrow" data-reveal><span class="eyebrow__dot" aria-hidden="true"></span>Care Story</p>
+                    <h2 class="section-title" id="story-title" data-reveal>From verified batch to your front door.</h2>
+                  </div>
+                  <p class="section-lead story-head__lead" data-reveal>Every order moves through the same three checks—no shortcuts, no guesswork. Here is what happens between your upload and your knock at the door.</p>
+                </div>
+
+                <div class="story-body">
+                  <div class="story-steps">
+                    <div class="story-meter" aria-hidden="true"><span class="story-meter__fill"></span></div>
+                    <div class="story-steps__list">
+                      <article class="story-step" data-step="0">
+                        <p class="story-step__kicker">Traceable batches</p>
+                        <h3 class="story-step__title">Verified sourcing</h3>
+                        <p class="story-step__text">Every SKU is scanned against manufacturer recalls, batch numbers, and expiry windows before it reaches a shelf.</p>
+                        <p class="story-step__meta">
+                          <svg class="icon icon--check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>
+                          3-point authenticity check
+                        </p>
+                      </article>
+
+                      <article class="story-step" data-step="1">
+                        <p class="story-step__kicker">Clinician checked</p>
+                        <h3 class="story-step__title">Pharmacist review</h3>
+                        <p class="story-step__text">A licensed pharmacist confirms dose, interactions, and allergies—then messages you if anything needs a closer look.</p>
+                        <p class="story-step__meta">
+                          <svg class="icon icon--check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>
+                          Average review: 12 minutes
+                        </p>
+                      </article>
+
+                      <article class="story-step" data-step="2">
+                        <p class="story-step__kicker">Tracked to your door</p>
+                        <h3 class="story-step__title">Express delivery</h3>
+                        <p class="story-step__text">Reserved stock is packed with tamper seals and routed by live courier tracking, often within the same day.</p>
+                        <p class="story-step__meta">
+                          <svg class="icon icon--check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>
+                          Same-day where available
+                        </p>
+                      </article>
+                    </div>
+                  </div>
+
+                  <div class="story-canvas">
+                    <div class="story-stack">
+                      <figure class="story-layer story-layer--1">
+                        <img
+                          class="story-layer__img"
+                          src="https://images.pexels.com/photos/51929/medications-cure-tablets-pharmacy-51929.jpeg?auto=compress&cs=tinysrgb&w=1400"
+                          alt="Close-up of sealed blister packs of pink tablets being checked at a pharmacy"
+                          data-speed="0.94" loading="lazy" decoding="async" width="1400" height="933"
+                        >
+                        <figcaption class="story-layer__caption">Verified sourcing · sealed batches</figcaption>
+                      </figure>
+
+                      <figure class="story-layer story-layer--2">
+                        <img
+                          class="story-layer__img"
+                          src="https://images.pexels.com/photos/5998487/pexels-photo-5998487.jpeg?auto=compress&cs=tinysrgb&w=1400"
+                          alt="Pharmacist in a white coat reviewing a prescription on a laptop during a consultation"
+                          data-speed="0.99" loading="lazy" decoding="async" width="1400" height="933"
+                        >
+                        <figcaption class="story-layer__caption">Pharmacist review · every interaction checked</figcaption>
+                      </figure>
+
+                      <figure class="story-layer story-layer--3">
+                        <img
+                          class="story-layer__img"
+                          src="https://images.unsplash.com/photo-1657551856874-d492ef8ecba0?auto=format&fit=crop&w=1400&q=85"
+                          alt="Pharmacist in a white coat checking stock on well-stocked pharmacy shelves"
+                          data-speed="1.04" loading="lazy" decoding="async" width="1400" height="1867"
+                        >
+                        <figcaption class="story-layer__caption">Express delivery · tracked to your door</figcaption>
+                      </figure>
+                    </div>
+
+                    <div class="story-proof" aria-hidden="true">
+                      <span class="story-proof__icon">
+                        <svg class="icon icon--check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg>
+                      </span>
+                      <span><strong>99.98% shelf accuracy</strong><span>Synced 2 minutes ago</span></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================= CATALOG ============================= -->
+        <section class="section catalog" id="catalog" aria-labelledby="catalog-title" data-reveal-group="catalog">
+          <div class="container">
+            <div class="section-head section-head--split">
+              <div class="section-head__main">
+                <p class="eyebrow" data-reveal><span class="eyebrow__dot" aria-hidden="true"></span>Featured Catalog</p>
+                <h2 class="section-title" id="catalog-title" data-reveal>Everyday care, ready when you are.</h2>
+              </div>
+              <div class="section-head__aside" data-reveal>
+                <p class="section-lead">From daily prescriptions to shelf-side relief, browse a live snapshot of what is ready at your neighborhood counter.</p>
+                <p class="sync-chip"><span class="sync-chip__dot" aria-hidden="true"></span>Live stock · synced 2 min ago</p>
+              </div>
+            </div>
+
+            <div class="catalog-toolbar" data-reveal>
+              <div class="filter-pills" role="group" aria-label="Filter medications by category">
+                <button class="filter-pill" type="button" data-filter="all" aria-pressed="true">All <span class="filter-pill__count" data-filter-count>0</span></button>
+                <button class="filter-pill" type="button" data-filter="prescription" aria-pressed="false">Prescription <span class="filter-pill__count" data-filter-count>0</span></button>
+                <button class="filter-pill" type="button" data-filter="otc" aria-pressed="false">OTC Relief <span class="filter-pill__count" data-filter-count>0</span></button>
+                <button class="filter-pill" type="button" data-filter="vitamins" aria-pressed="false">Vitamins <span class="filter-pill__count" data-filter-count>0</span></button>
+                <button class="filter-pill" type="button" data-filter="personal-care" aria-pressed="false">Personal Care <span class="filter-pill__count" data-filter-count>0</span></button>
+              </div>
+              <p class="catalog-toolbar__assure">
+                <svg class="icon icon--check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>
+                Pharmacist support with every order
+              </p>
+            </div>
+
+            <div class="product-grid" id="product-grid"></div>
+            <p class="sr-only" id="catalog-status" role="status" aria-live="polite">Showing all medications.</p>
+
+            <div class="catalog-foot" data-reveal>
+              <p>Prescription items require a valid prescription. Prices and stock counts are illustrative for this demo.</p>
+              <a class="text-link" href="#services">
+                Explore pharmacy services
+                <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================= SERVICES ============================= -->
+        <section class="section services" id="services" aria-labelledby="services-title" data-reveal-group="services">
+          <div class="container services__layout">
+            <div class="services__media" data-reveal>
+              <figure class="services-photo">
+                <img
+                  src="https://images.pexels.com/photos/5998487/pexels-photo-5998487.jpeg?auto=compress&cs=tinysrgb&w=1400"
+                  alt="Pharmacist in a white coat reviewing a prescription on a laptop with a patient across the desk"
+                  loading="lazy" decoding="async" width="1400" height="933"
+                >
+              </figure>
+              <div class="services-media__badge">
+                <span class="badge-icon">
+                  <svg class="icon icon--check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>
+                </span>
+                <span><strong>Pharmacist on call</strong><span>Average review time: 12 minutes</span></span>
+              </div>
+            </div>
+
+            <div class="services__copy">
+              <p class="eyebrow" data-reveal><span class="eyebrow__dot" aria-hidden="true"></span>Pharmacy Services</p>
+              <h2 class="section-title" id="services-title" data-reveal>Clinical care, without the counter wait.</h2>
+              <p class="section-lead" data-reveal>Four pharmacist-led services designed around your day—not our queue.</p>
+
+              <div class="services-list">
+                <article class="service-item is-open" data-service="refills" data-reveal>
+                  <h3 class="service-item__heading">
+                    <button class="service-trigger" type="button" aria-expanded="true" aria-controls="service-panel-refills" id="service-trigger-refills">
+                      <span class="service-trigger__dot" aria-hidden="true"></span>
+                      <span class="service-trigger__label">Prescription Refills</span>
+                      <span class="service-chevron" aria-hidden="true">
+                        <svg class="icon icon--arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                      </span>
+                    </button>
+                  </h3>
+                  <div class="service-panel" id="service-panel-refills" role="region" aria-labelledby="service-trigger-refills" aria-hidden="false">
+                    <div class="service-panel__inner">
+                      <div class="service-panel__content">
+                        <p>Scan or upload your label once. We verify the prescriber, check interactions, and have your refill ready before you arrive.</p>
+                        <div class="tag-row"><span class="tag">Auto-refill reminders</span><span class="tag">Digital label scan</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="service-item" data-service="review" data-reveal>
+                  <h3 class="service-item__heading">
+                    <button class="service-trigger" type="button" aria-expanded="false" aria-controls="service-panel-review" id="service-trigger-review">
+                      <span class="service-trigger__dot" aria-hidden="true"></span>
+                      <span class="service-trigger__label">Medication Therapy Review</span>
+                      <span class="service-chevron" aria-hidden="true">
+                        <svg class="icon icon--arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                      </span>
+                    </button>
+                  </h3>
+                  <div class="service-panel" id="service-panel-review" role="region" aria-labelledby="service-trigger-review" aria-hidden="true">
+                    <div class="service-panel__inner">
+                      <div class="service-panel__content">
+                        <p>A 20-minute pharmacist consult to reconcile every prescription, supplement, and allergy into one clear, safe plan.</p>
+                        <div class="tag-row"><span class="tag">Interaction check</span><span class="tag">Written care plan</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="service-item" data-service="reserve" data-reveal>
+                  <h3 class="service-item__heading">
+                    <button class="service-trigger" type="button" aria-expanded="false" aria-controls="service-panel-reserve" id="service-trigger-reserve">
+                      <span class="service-trigger__dot" aria-hidden="true"></span>
+                      <span class="service-trigger__label">Real-Time Stock Reservation</span>
+                      <span class="service-chevron" aria-hidden="true">
+                        <svg class="icon icon--arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                      </span>
+                    </button>
+                  </h3>
+                  <div class="service-panel" id="service-panel-reserve" role="region" aria-labelledby="service-trigger-reserve" aria-hidden="true">
+                    <div class="service-panel__inner">
+                      <div class="service-panel__content">
+                        <p>See live counts at your chosen pharmacy and reserve the exact dose for pickup within two hours.</p>
+                        <div class="tag-row"><span class="tag">Live shelf counts</span><span class="tag">2-hour hold</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="service-item" data-service="express" data-reveal>
+                  <h3 class="service-item__heading">
+                    <button class="service-trigger" type="button" aria-expanded="false" aria-controls="service-panel-express" id="service-trigger-express">
+                      <span class="service-trigger__dot" aria-hidden="true"></span>
+                      <span class="service-trigger__label">Same-Day Express Delivery</span>
+                      <span class="service-chevron" aria-hidden="true">
+                        <svg class="icon icon--arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                      </span>
+                    </button>
+                  </h3>
+                  <div class="service-panel" id="service-panel-express" role="region" aria-labelledby="service-trigger-express" aria-hidden="true">
+                    <div class="service-panel__inner">
+                      <div class="service-panel__content">
+                        <p>Temperature-aware packing and discreet courier delivery, tracked from the pharmacy counter to your door.</p>
+                        <div class="tag-row"><span class="tag">Same-day where available</span><span class="tag">Live courier tracking</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              </div>
+
+              <p class="services__foot" data-reveal>
+                Have a new prescription?
+                <button class="text-link text-link--button" type="button" data-open-rx>
+                  Upload it here
+                  <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================= QUALITY ============================= -->
+        <section class="section quality theme-dark" id="quality" aria-labelledby="quality-title" data-reveal-group="quality">
+          <div class="container">
+            <div class="quality__head">
+              <div>
+                <p class="eyebrow eyebrow--glass" data-reveal><span class="pulse-dot" aria-hidden="true"></span>Quality &amp; Trust</p>
+                <h2 class="section-title" id="quality-title" data-reveal>Precision you can measure.</h2>
+              </div>
+              <p class="section-lead" data-reveal>Behind every label is a chain of checks. These are the numbers our pharmacists watch so you don’t have to.</p>
+            </div>
+
+            <div class="metrics" role="list" aria-label="Pharmacy performance metrics">
+              <div class="metric" role="listitem" data-reveal>
+                <p class="metric__value" aria-label="12,480 plus verified SKUs">
+                  <span data-count="12480">12,480</span><span class="metric__suffix">+</span>
+                </p>
+                <h3 class="metric__label">Verified SKUs</h3>
+                <p class="metric__desc">Counted and reconciled across partner pharmacies every hour.</p>
+              </div>
+
+              <div class="metric" role="listitem" data-reveal>
+                <p class="metric__value" aria-label="38 licensed pharmacists">
+                  <span data-count="38">38</span>
+                </p>
+                <h3 class="metric__label">Licensed pharmacists</h3>
+                <p class="metric__desc">On staff and on call for prescription reviews, seven days a week.</p>
+              </div>
+
+              <div class="metric" role="listitem" data-reveal>
+                <p class="metric__value" aria-label="12 minutes average readiness">
+                  <span data-count="12">12</span><span class="metric__suffix metric__suffix--unit">min</span>
+                </p>
+                <h3 class="metric__label">Average readiness</h3>
+                <p class="metric__desc">From approved upload to pick-up-ready, measured across 2,300+ orders.</p>
+              </div>
+
+              <div class="metric" role="listitem" data-reveal>
+                <p class="metric__value" aria-label="4.9 out of 5 customer satisfaction">
+                  <span data-count="4.9" data-decimals="1">4.9</span><span class="metric__suffix metric__suffix--unit">/ 5</span>
+                </p>
+                <h3 class="metric__label">Customer satisfaction</h3>
+                <p class="metric__desc">Average rating from verified patients after pickup or delivery.</p>
+              </div>
+            </div>
+
+            <div class="quality__foot" data-reveal>
+              <span class="quality__assure">
+                <svg class="icon icon--check" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>
+                Quarterly inventory audit · Last reviewed November 2026
+              </span>
+              <span>Figures are illustrative for this concept.</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============================= CONTACT ============================= -->
+        <section class="section contact" id="contact" aria-labelledby="contact-title">
+          <div class="container">
+            <div class="contact__panel" data-reveal-group="contact">
+              <div class="contact__copy">
+                <p class="eyebrow" data-reveal><span class="eyebrow__dot" aria-hidden="true"></span>Contact</p>
+                <h2 class="section-title" id="contact-title" data-reveal>Care that answers when you call.</h2>
+                <p class="section-lead" data-reveal>Questions about a refill, a hard-to-find dose, or a delivery window? A licensed pharmacist is on the line—not a phone tree.</p>
+
+                <div class="contact__actions" data-reveal>
+                  <button class="btn btn--primary" type="button" data-open-rx>
+                    Order Prescription
+                    <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                  </button>
+                  <a class="btn btn--outline" href="tel:+18005550142">
+                    Call +1 (800) 555-0142
+                    <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                  </a>
+                </div>
+
+                <p class="contact__status" data-reveal>
+                  <span class="pulse-dot pulse-dot--emerald" aria-hidden="true"></span>
+                  Pharmacist on duty now · Open until 9:00 pm
+                </p>
+              </div>
+
+              <div class="contact__visual" data-reveal>
+                <figure class="contact-photo">
+                  <img
+                    src="https://images.unsplash.com/photo-1657551856874-d492ef8ecba0?auto=format&fit=crop&w=1000&q=85"
+                    alt="Pharmacist in a white coat checking inventory on shelves inside a modern pharmacy"
+                    loading="lazy" decoding="async" width="1000" height="1333"
+                  >
+                </figure>
+                <div class="contact-badge">
+                  <span class="contact-badge__avatar" aria-hidden="true">MC</span>
+                  <span class="contact-badge__text">
+                    <strong>Maya Chen, PharmD</strong>
+                    <span>Lead pharmacist · 11 years experience</span>
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- ============================= FOOTER ============================= -->
+      <footer class="site-footer theme-dark" id="site-footer">
+        <div class="container">
+          <div class="footer-top">
+            <div class="footer-brand">
+              <a class="brand brand--footer" href="#home" aria-label="Pharmacy Inventory Pro — home">
+                <span class="brand-mark" aria-hidden="true"></span>
+                <span class="brand-name">Pharmacy Inventory <span class="brand-pro">Pro</span></span>
+              </a>
+              <p>Inventory intelligence and calmer pharmacy visits—for you and for the people behind the counter.</p>
+              <p class="footer-brand__sync"><span class="sync-chip sync-chip--dark"><span class="sync-chip__dot" aria-hidden="true"></span>All systems synced</span></p>
+            </div>
+
+            <div class="newsletter">
+              <h2 class="newsletter__title">The Refill, monthly.</h2>
+              <p class="newsletter__copy">Medication recalls, seasonal health notes, and shelf updates. No noise, unsubscribe anytime.</p>
+              <form class="newsletter__form" id="newsletter-form" novalidate>
+                <label class="sr-only" for="newsletter-email">Email address</label>
+                <input class="newsletter__input" id="newsletter-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-describedby="newsletter-error" required>
+                <button class="btn btn--bright" id="newsletter-submit" type="submit">
+                  Subscribe
+                  <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+              </form>
+              <p class="form-error" id="newsletter-error" role="alert" hidden></p>
+              <p class="newsletter__success" id="newsletter-success" role="status" hidden></p>
+            </div>
+          </div>
+
+          <div class="footer-grid">
+            <div class="footer-col">
+              <h3>Navigate</h3>
+              <ul>
+                <li><a href="#catalog">Catalog</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#care-story">Care Story</a></li>
+                <li><a href="#quality">Quality</a></li>
+                <li><a href="#contact">Contact</a></li>
+              </ul>
+            </div>
+
+            <div class="footer-col">
+              <h3>Pharmacy care</h3>
+              <ul>
+                <li><a href="#services" data-service-link="refills">Prescription Refills</a></li>
+                <li><a href="#services" data-service-link="review">Medication Therapy Review</a></li>
+                <li><a href="#services" data-service-link="reserve">Real-Time Stock Reservation</a></li>
+                <li><a href="#services" data-service-link="express">Same-Day Express Delivery</a></li>
+              </ul>
+            </div>
+
+            <div class="footer-col">
+              <h3>Operating hours</h3>
+              <dl class="hours">
+                <div><dt>Mon–Fri</dt><dd>8:00 am – 9:00 pm</dd></div>
+                <div><dt>Saturday</dt><dd>9:00 am – 7:00 pm</dd></div>
+                <div><dt>Sunday</dt><dd>10:00 am – 6:00 pm</dd></div>
+              </dl>
+            </div>
+
+            <div class="footer-col">
+              <h3>Pharmacist line</h3>
+              <a class="footer-phone" href="tel:+18005550142">+1 (800) 555-0142</a>
+              <p>Average answer time under 40 seconds. A licensed pharmacist is available during all open hours.</p>
+              <p class="footer-address">420 Linden Avenue, Suite 110<br>Portland, OR 97205</p>
+            </div>
+          </div>
+
+          <div class="footer-bottom">
+            <p>© 2026 Pharmacy Inventory Pro. Demo website — figures, prices, and stock are illustrative.</p>
+            <a class="footer-top-link" href="#home">
+              Back to top
+              <svg class="icon icon--arrow icon--up" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ============================= CART DRAWER (fixed, outside smooth-content) ============================= -->
+  <div class="drawer-layer" id="cart-layer" hidden aria-hidden="true">
+    <div class="drawer-backdrop" id="cart-backdrop" data-cart-close></div>
+    <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" tabindex="-1">
+      <header class="cart-drawer__head">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Your bag</p>
+          <h2 class="cart-drawer__title" id="cart-title">Ready when you are.</h2>
+          <p class="cart-drawer__count"><span id="cart-heading-count">0</span> in your bag</p>
+        </div>
+        <button class="icon-btn" id="cart-close" type="button" data-cart-close aria-label="Close bag">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </header>
+
+      <div class="cart-drawer__body">
+        <div class="cart-empty" id="cart-empty">
+          <span class="cart-empty__icon" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><path d="M3 4h2.2l1.9 10.2a1.8 1.8 0 0 0 1.8 1.5h8.6a1.8 1.8 0 0 0 1.8-1.4L21 8H6.2"/><circle cx="9.5" cy="20" r="1.2"/><circle cx="17.5" cy="20" r="1.2"/></svg>
+          </span>
+          <h3>Your bag is empty.</h3>
+          <p>Add everyday essentials from the catalog and they’ll wait here for you.</p>
+          <button class="btn btn--primary" id="cart-browse" type="button">
+            Browse medications
+            <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+        <ul class="cart-items" id="cart-items" aria-label="Items in your bag" hidden></ul>
+      </div>
+
+      <footer class="cart-drawer__foot" id="cart-footer" hidden>
+        <div class="cart-subtotal">
+          <span>Subtotal</span>
+          <strong id="cart-subtotal">$0.00</strong>
+        </div>
+        <p class="cart-drawer__note">Prescription items are confirmed by a pharmacist before dispensing. Taxes calculated at pickup.</p>
+        <button class="btn btn--primary btn--full" id="cart-request" type="button">
+          Request order
+          <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </button>
+      </footer>
+    </aside>
+  </div>
+
+  <!-- ============================= PRESCRIPTION MODAL (fixed, outside smooth-content) ============================= -->
+  <div class="modal" id="rx-modal" hidden aria-hidden="true">
+    <div class="modal__backdrop" id="rx-backdrop" data-rx-close></div>
+    <div class="rx-dialog modal__dialog" id="rx-dialog" role="dialog" aria-modal="true" aria-labelledby="rx-title" aria-describedby="rx-intro" tabindex="-1">
+      <button class="icon-btn modal__close" id="rx-close" type="button" data-rx-close aria-label="Close prescription upload">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+
+      <div class="rx-dialog__head">
+        <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span>Prescription upload</p>
+        <h2 class="rx-dialog__title" id="rx-title">Send us your prescription.</h2>
+        <p class="rx-dialog__intro" id="rx-intro">Upload a clear photo or PDF. A pharmacist will review it and confirm your order—usually within 15 minutes.</p>
+      </div>
+
+      <form class="rx-form" id="rx-form" novalidate>
+        <div class="rx-form__row">
+          <div class="field">
+            <label class="field__label" for="rx-name">Patient name</label>
+            <input class="field__input" id="rx-name" name="name" type="text" autocomplete="name" placeholder="Jordan Rivera" aria-describedby="rx-name-error" required>
+            <p class="field__error" id="rx-name-error" data-error-for="name" role="alert"></p>
+          </div>
+          <div class="field">
+            <label class="field__label" for="rx-email">Email for updates</label>
+            <input class="field__input" id="rx-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" aria-describedby="rx-email-error" required>
+            <p class="field__error" id="rx-email-error" data-error-for="email" role="alert"></p>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field__label" id="rx-file-label">Prescription photo or PDF</span>
+          <div class="dropzone" id="rx-dropzone">
+            <input
+              class="dropzone__input"
+              id="rx-file"
+              name="prescription"
+              type="file"
+              accept=".jpg,.jpeg,.png,.webp,.pdf,image/jpeg,image/png,image/webp,application/pdf"
+              aria-label="Upload prescription photo or PDF"
+              aria-describedby="rx-file-hint rx-file-error"
+              required
+            >
+            <span class="dropzone__icon" aria-hidden="true">
+              <svg class="icon icon--arrow icon--up" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </span>
+            <span class="dropzone__title">Drop your file here, or <span class="dropzone__browse">browse</span></span>
+            <span class="dropzone__hint" id="rx-file-hint">JPG, PNG, WebP, or PDF · up to 8 MB</span>
+          </div>
+          <p class="field__error" id="rx-file-error" data-error-for="file" role="alert"></p>
+
+          <div class="file-preview" id="rx-file-preview" hidden>
+            <div class="file-preview__thumb">
+              <img id="rx-preview-img" alt="" hidden>
+              <span class="file-preview__pdf" id="rx-preview-pdf" hidden>PDF</span>
+            </div>
+            <div class="file-preview__meta">
+              <strong id="rx-preview-name"></strong>
+              <span id="rx-preview-meta"></span>
+            </div>
+            <button class="icon-btn icon-btn--soft" id="rx-file-remove" type="button" aria-label="Remove selected file" hidden>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <p class="rx-form__privacy">For this demo, files are previewed in your browser and never uploaded.</p>
+        <div class="rx-form__actions">
+          <button class="btn btn--primary btn--full" id="rx-submit" type="submit">
+            <span id="rx-submit-text">Send for review</span>
+            <svg class="icon icon--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true" hidden>
+    <span class="toast__icon" aria-hidden="true">
+      <svg class="icon icon--check" viewBox="0 0 24 24"><path d="M5 12.5l4.2 4.2L19 7"/></svg>
+    </span>
+    <span id="toast-message"></span>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
