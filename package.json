@@ -1,0 +1,33 @@
+{
+  "name": "pharmacy-vide-code",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "dev": "vite",
+    "vite": "vite build",
+    "build": "vite build",
+    "preview": "vite preview"
+
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Hermione158/nichi-pharmacy.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Hermione158/nichi-pharmacy/issues"
+  },
+  "homepage": "https://github.com/Hermione158/nichi-pharmacy#readme",
+  "devDependencies": {
+    "vite": "^8.4.4"
+  },
+  "dependencies": {
+    "gsap": "^3.15.1",
+    "three": "^0.187.0"
+  }
+}
